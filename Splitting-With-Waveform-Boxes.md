@@ -18,7 +18,13 @@ in this repository. For the other ways to split (lasso, amplitude threshold), se
    * **Alt+right-click** on a box deletes it. **View > Clear waveform split boxes** deletes all.
 3. Matching waveforms turn orange as you edit, and the status bar shows how many of the displayed
    waveforms pass.
-4. Press **`K`** to split. The matching spikes form one new cluster and the rest another.
+4. A quarter of a second after you stop editing, the view tests every spike of the cluster in the
+   background and shows the count at the top left, for example
+   `412 of 5,310 spikes captured (7.8%)`. The captured spikes' waveforms are then drawn in orange
+   behind the displayed ones, so captured spikes that are not displayed are visible too (at most
+   1,000, evenly spread; `WaveformView.split_preview_max_spikes`). The count covers every spike.
+5. Press **`K`** to split. The matching spikes form one new cluster and the rest another. Once the
+   count has finished, `K` splits the counted spikes without testing them again.
 
 Notes:
 
@@ -27,8 +33,11 @@ Notes:
 * The split tests **every** spike of the cluster, not only the displayed ones, with the same median
   subtraction and filtering as the view. Only the boxed channels are loaded (all displayed channels
   when a plugin adds a raw data filter). Spikes outside a stored waveform subset need the raw data.
-* Splits that take more than a second show a progress dialog. **Cancel** leaves the cluster and the
-  boxes unchanged.
+* Splits that take more than a second (before the background count has finished) show a progress
+  dialog. **Cancel** leaves the cluster and the boxes unchanged.
+* The view keeps the tested waveforms of the box channels, up to 256 MB, so a box moved or added on
+  these channels is counted again at once. Changing the raw data filter restarts the count;
+  showing mean or template waveforms hides it with the boxes.
 * Boxes that select no spike or every spike cannot be committed.
 * Boxes are cleared when you select another cluster, after any clustering change including undo and
   redo, and when you start a lasso or an amplitude threshold elsewhere.
@@ -54,6 +63,6 @@ and activate it in `~/.phy/phy_config.py` with `c.TemplateGUI.plugins = ['SplitB
 
 ## Mean waveform band
 
-Also in the Waveform View: mean waveforms (`M`) are drawn over a ±1 standard deviation band of the
-sampled waveforms. Set `WaveformView.std_band_alpha` (default `0.3`) in a plugin to change its
-opacity.
+Moved to [[Waveform display|Waveform-Display]]: the band around mean waveforms is now selectable
+(SD, SEM, 95% CI, percentiles, min–max), and `WaveformView.error_band_alpha` replaces
+`std_band_alpha`.

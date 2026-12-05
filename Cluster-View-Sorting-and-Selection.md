@@ -20,6 +20,18 @@ Ctrl+click `shank`.
 The full sort is remembered across sessions and survives merges, splits and new label columns. NaN
 cells now sort with the empty cells, in both Cluster View and Similarity View.
 
+Merges and splits also keep the order of rows that tie on every sort column, such as clusters on
+one channel sorted by channel: they stay in the order they were shown. A new cluster that ties with
+a cluster it replaces takes that cluster's place; other new clusters come after the rows they tie
+with.
+
+## Keeping the selected row in view
+
+Cluster View and Similarity View scroll to keep the selected row visible whenever it moves: after a
+wizard step, labeling, undo or redo, a split, or a sort, and when a new label or value moves the
+selected row in a sorted table. Updates that leave the selected row where it was do not scroll, so
+a table you scrolled away from stays where you put it.
+
 ## Select all good clusters
 
 **`Shift+G`** (**Select > Select all good**) selects every cluster labeled `good` that Cluster View
@@ -34,5 +46,6 @@ View. The first one becomes the Similarity View reference.
 ## Computed columns cannot be labeled
 
 Labels such as `:l KSLabel good` or `:l amp 10` on a computed column (`n_spikes`, `amp`, `ch`,
-`depth`, `fr`, `KSLabel`, `ContamPct`, `Amplitude`) are refused with a status bar message. Upstream,
+`depth`, `fr`, `KSLabel`, `ContamPct`, `Amplitude`, and the unit classifier's `pred` and
+`pred_conf`) are refused with a status bar message. Upstream,
 such a label emptied the column for every other cluster. Use another label name.

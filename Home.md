@@ -18,10 +18,14 @@ Please report problems with the features below on this fork's
 
 * [[Installing this fork|Installing-This-Fork]]
 * [[What's new in this fork|Whats-New-in-This-Fork]]: the full list of changes
+* [[Unit classifier|Unit-Classifier]]: first-pass `good`/`mua`/`noise` suggestions learned
+  from your curated datasets
 * [[Similarity metrics|Similarity-Metrics]]: primary channel similarity (the new default)
   and merge evidence
 * [[Splitting with waveform boxes|Splitting-With-Waveform-Boxes]]
+* [[Waveform display|Waveform-Display]]: error bands, hover highlight and waveform popups
 * [[Cluster View sorting and selection|Cluster-View-Sorting-and-Selection]]
+* [[Toolbars and window title|Toolbars-and-Window-Title]]
 * [[Kilosort metrics for new clusters|Kilosort-Metrics-for-New-Clusters]]
 * [[Running the tests on Windows|Running-Tests-on-Windows]] (developers)
 
